@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tactical Core - System Status</title>
+  <style>
+    :root {
+      --bg-color: #000000;
+      --text-color: #e0e0e0;
+      --accent-color: #00ff66;
+      --border-color: #11331a;
+      --alert-color: #ff3333;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      border: 1px solid var(--border-color);
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #888;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent-color);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .status-card {
+      background-color: #050505;
+      border: 1px solid var(--border-color);
+      padding: 20px;
+    }
+
+    .status-card h3 {
+      margin-top: 0;
+      color: var(--accent-color);
+      border-bottom: 1px solid #0f2515;
+      padding-bottom: 8px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background-color: #111;
+      border: 1px solid var(--border-color);
+      margin-top: 5px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent-color);
+      width: 0%;
+      transition: width 0.5s ease-in-out;
+    }
+
+    .terminal-log {
+      background-color: #020202;
+      border: 1px solid var(--border-color);
+      padding: 15px;
+      margin-top: 30px;
+      height: 120px;
+      overflow-y: hidden;
+      font-size: 0.85rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-shell">
+    <header>
+      <div class="logo">» TACTICAL_CORE v1.0</div>
+      <nav>
+        <a href="website.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="armaments.html">Armaments</a>
+        <a href="status.html" class="active">Status</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>CORE SYSTEM STATUS</h1>
+      <p style="color: #888; margin-bottom: 30px;">Pemantauan metrik perangkat keras, enkripsi pertahanan siber, dan alokasi memori secara real-time.</p>
+
+      <div class="grid-container">
+        <!-- Card 1: Hardware -->
+        <div class="status-card">
+          <h3>MAIN_FRAME METRICS</h3>
+          <div class="stat-row">
+            <span>CPU CORE LOAD</span>
+            <span id="cpu-text">0%</span>
+          </div>
+          <div class="progress-bar"><div id="cpu-bar" class="progress-fill"></div></div>
+          
+          <div class="stat-row" style="margin-top: 20px;">
+            <span>MEMORY ALLOCATION</span>
+            <span id="ram-text">0%</span>
+          </div>
+          <div class="progress-bar"><div id="ram-bar" class="progress-fill"></div></div>
+        </div>
+
+        <!-- Card 2: Cyber Defense -->
+        <div class="status-card">
+          <h3>CYBER_DEFENSE PROTOCOL</h3>
+          <div class="stat-row">
+            <span>FIREWALL ENCRYPTION</span>
+            <span style="color: var(--accent-color);">AES-256 BIT</span>
+          </div>
+          <div class="stat-row">
+            <span>THREAT LEVEL</span>
+            <span style="color: var(--accent-color);">0.00% (STABLE)</span>
+          </div>
+          <div class="stat-row">
+            <span>NETWORK INTEGRITY</span>
+            <span id="net-text">99.8%</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Radar/Comms -->
+        <div class="status-card">
+          <h3>TELEMETRY & COMMS</h3>
+          <div class="stat-row">
+            <span>RADAR ANTENNA FREQ</span>
+            <span>9.4 GHz (X-Band)</span>
+          </div>
+          <div class="stat-row">
+            <span>SATELLITE LINK</span>
+            <span style="color: var(--accent-color);">CONNECTED</span>
+          </div>
+          <div class="stat-row">
+            <span>PING LATENCY</span>
+            <span id="ping-text">15 ms</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Log Terminal -->
+      <div class="terminal-log" id="log-box">
+        <div>[INFO] Base system initializing...</div>
+        <div>[INFO] Secure tactical protocols active.</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Skrip taktis untuk mensimulasikan pergerakan angka metrik secara acak
+    function updateMetrics() {
+      // Simulasi CPU
+      const cpu = Math.floor(Math.random() * (45 - 15 + 1)) + 15;
+      document.getElementById('cpu-text').innerText = cpu + '%';
+      document.getElementById('cpu-bar').style.width = cpu + '%';
+
+      // Simulasi RAM (Anggap saja simulasi upgrade RAM laptop biar tidak flex mode lagi)
+      const ram = Math.floor(Math.random() * (78 - 60 + 1)) + 60;
+      document.getElementById('ram-text').innerText = ram + '%';
+      document.getElementById('ram-bar').style.width = ram + '%';
+
+      // Simulasi Ping Latency
+      const ping = Math.floor(Math.random() * (35 - 12 + 1)) + 12;
+      document.getElementById('ping-text').innerText = ping + ' ms';
+
+      // Tambah log acak berkala
+      const logBox = document.getElementById('log-box');
+      const logs = [
+        "[STATUS] Scanning network sectors...",
+        "[INFO] Data packet encryption verified.",
+        "[ALERT] Background radar noise filtered.",
+        "[STATUS] Tactical core integrity checking: OK."
+      ];
+      const randomLog = logs[Math.floor(Math.random() * logs.length)];
+      
+      const newLog = document.createElement('div');
+      newLog.innerText = randomLog;
+      logBox.appendChild(newLog);
+
+      if (logBox.children.length > 5) {
+        logBox.removeChild(logBox.children[0]);
+      }
+    }
+
+    // Eksekusi pembaruan setiap 2.5 detik
+    setInterval(updateMetrics, 2500);
+    updateMetrics(); // Jalankan sekali di awal
+  </script>
+
+</body>
+</html>

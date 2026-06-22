@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tactical Core - Armaments</title>
+  <style>
+    :root {
+      --bg-color: #000000;
+      --text-color: #e0e0e0;
+      --accent-color: #00ff66;
+      --border-color: #11331a;
+      --card-bg: #050505;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      border: 1px solid var(--border-color);
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #888;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent-color);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .weapon-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 20px;
+      position: relative;
+    }
+
+    .weapon-card::before {
+      content: "[WEAPON_MODULE]";
+      position: absolute;
+      top: -10px;
+      right: 15px;
+      background-color: var(--bg-color);
+      color: #336644;
+      font-size: 0.75rem;
+      padding: 0 5px;
+    }
+
+    .weapon-title {
+      font-size: 1.2rem;
+      color: var(--accent-color);
+      border-bottom: 1px solid #0f2515;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .spec-label {
+      color: #666;
+    }
+
+    .spec-value {
+      color: var(--text-color);
+      font-weight: bold;
+    }
+
+    .ammo-tag {
+      display: inline-block;
+      background-color: #0c1a10;
+      color: var(--accent-color);
+      padding: 2px 6px;
+      font-size: 0.8rem;
+      border: 1px solid #163820;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-shell">
+    <header>
+      <div class="logo">» TACTICAL_CORE v1.0</div>
+      <nav>
+        <a href="website.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="armaments.html" class="active">Armaments</a>
+        <a href="status.html">Status</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>WEAPON SYSTEMS & BALLISTICS</h1>
+      <p style="color: #888; margin-bottom: 30px;">Arsip spesifikasi kaliber persenjataan berat, tipe amunisi, dan estimasi daya tembus kinetik balistik.</p>
+
+      <div class="grid-container">
+        <div class="weapon-card">
+          <div class="weapon-title">125 mm 2A46M-4</div>
+          <div class="spec-row">
+            <span class="spec-label">PLATFORM UTAMA:</span>
+            <span class="spec-value">T-72M2 Moderna</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">TIPE AMUNISI:</span>
+            <span class="spec-value">APFSDS / HEAT-FS</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">DAYA TEMBUS (RHAe):</span>
+            <span class="spec-value" style="color: var(--accent-color);">~560 mm</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">JARAK EFEKTIF:</span>
+            <span class="spec-value">3.000 Meter</span>
+          </div>
+          <span class="ammo-tag">TAP-T (Svinets-1)</span>
+        </div>
+
+        <div class="weapon-card">
+          <div class="weapon-title">30 mm 2A72 Autocannon</div>
+          <div class="spec-row">
+            <span class="spec-label">PLATFORM UTAMA:</span>
+            <span class="spec-value">BTR-80A / Moderna Aux</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">TIPE AMUNISI:</span>
+            <span class="spec-value">AP-T / HE-I</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">RATE OF FIRE:</span>
+            <span class="spec-value">330 Rounds / Min</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">DAYA TEMBUS (RHAe):</span>
+            <span class="spec-value">~50 mm (1.000m)</span>
+          </div>
+          <span class="ammo-tag">3UBR8 APDS</span>
+        </div>
+
+        <div class="weapon-card">
+          <div class="weapon-title">122 mm D-25T Cannon</div>
+          <div class="spec-row">
+            <span class="spec-label">PLATFORM UTAMA:</span>
+            <span class="spec-value">IS-2 Mod. 1944</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">TIPE AMUNISI:</span>
+            <span class="spec-value">APHE / HE-Frag</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">BERAT PROYEKTIL:</span>
+            <span class="spec-value">25 Kg (BR-471B)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">DAYA TEMBUS (RHAe):</span>
+            <span class="spec-value">~160 mm (500m)</span>
+          </div>
+          <span class="ammo-tag">APHE BC</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

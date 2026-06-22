@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tactical Core - Database</title>
+  <style>
+    :root {
+      --bg-color: #000000;
+      --text-color: #e0e0e0;
+      --accent-color: #00ff66;
+      --border-color: #11331a;
+      --card-bg: #050505;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      border: 1px solid var(--border-color);
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #888;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent-color);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .db-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .db-table th, .db-table td {
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      text-align: left;
+    }
+
+    .db-table th {
+      background-color: #0a0a0a;
+      color: var(--accent-color);
+      font-size: 0.9rem;
+    }
+
+    .db-table tr:nth-child(even) {
+      background-color: #030303;
+    }
+
+    .db-table tr:hover {
+      background-color: #08110a;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-color);
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-shell">
+    <header>
+      <div class="logo">» TACTICAL_CORE v1.0</div>
+      <nav>
+        <a href="website.html">Home</a>
+        <a href="database.html" class="active">Database</a>
+        <a href="armaments.html">Armaments</a>
+        <a href="status.html">Status</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>VEHICLE DATABASE</h1>
+      <p style="color: #888; margin-bottom: 30px;">Sistem arsip digital terenkripsi untuk pelacakan spesifikasi taktis dan inventaris armada tempur darat.</p>
+
+      <table class="db-table">
+        <thead>
+          <tr>
+            <th>ID ARMADA</th>
+            <th>NAMA UNIT</th>
+            <th>KATEGORI</th>
+            <th>TEBAL ARMOR (RHAe)</th>
+            <th>KALIBER UTAMA</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MBT-072</td>
+            <td>T-72M2 Moderna</td>
+            <td>Main Battle Tank</td>
+            <td>550 mm</td>
+            <td>125 mm Smoothbore</td>
+            <td><span class="status-indicator"></span>READY</td>
+          </tr>
+          <tr>
+            <td>MBT-045</td>
+            <td>IS-2 Mod. 1944</td>
+            <td>Heavy Tank</td>
+            <td>120 mm</td>
+            <td>122 mm D-25T</td>
+            <td><span class="status-indicator"></span>READY</td>
+          </tr>
+          <tr>
+            <td>APC-012</td>
+            <td>BTR-80A</td>
+            <td>Personnel Carrier</td>
+            <td>35 mm</td>
+            <td>30 mm Autocannon</td>
+            <td><span class="status-indicator"></span>READY</td>
+          </tr>
+          <tr>
+            <td>RHC-009</td>
+            <td>Zubr Class</td>
+            <td>Recon Hovercraft</td>
+            <td>18 mm</td>
+            <td>140 mm Rocket Launcher</td>
+            <td><span class="status-indicator" style="background-color: #ff3333;"></span>MAINTENANCE</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+</body>
+</html>
